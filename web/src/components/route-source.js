@@ -29,7 +29,7 @@ export async function loadVivezaRoute(store) {
   });
 
   try {
-    const response = await fetch('/Corrida_Viveza.gpx');
+    const response = await fetch('./public/Corrida_Viveza.gpx');
     if (!response.ok) {
       throw new Error('Não foi possível carregar o arquivo de exemplo.');
     }

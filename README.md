@@ -4,8 +4,8 @@
 
 **Modelagem de Percursos GPX em Grafos Direcionados Ponderados e Prescrição de Ritmo Baseada no Custo Metabólico de Minetti**
 
-[![Render Static Site](https://img.shields.io/badge/Render-Static_Site-46E3B7?style=for-the-badge&logo=render&logoColor=black)](#-aplicação-web-render)
-[![JavaScript](https://img.shields.io/badge/JavaScript-Vite-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#-aplicação-web-render)
+[![Render Static Site](https://img.shields.io/badge/App_Online-pacerecomm.onrender.com-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://pacerecomm.onrender.com)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla_ES6-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#-aplicação-web-render)
 [![Python Legado](https://img.shields.io/badge/Python-Legado_(Streamlit)-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-versão-legada-python--streamlit)
 [![NetworkX](https://img.shields.io/badge/NetworkX-Graph_Theory-2b8cbe?style=for-the-badge)](https://networkx.org/)
 [![Zenodo](https://img.shields.io/badge/Dataset_DOI-10.5281%2Fzenodo.23809922-004b87?style=for-the-badge)](https://doi.org/10.5281/zenodo.23809922)
@@ -30,7 +30,7 @@
 | **Instituição** | Centro Federal de Educação Tecnológica de Minas Gerais (CEFET-MG) — Campus V (Divinópolis) |
 | **Disciplina** | Estruturas em Árvores e Teoria dos Grafos |
 | **Autores** | **Felipe Silva** (`felipe.silva@aluno.cefetmg.br`) & **Prof. Michel Pires da Silva** (`michel@cefetmg.br`) |
-| **Aplicação Web** | `web/` — Site estático em JavaScript (Vite + Leaflet + JSZip), pronto para deploy no **Render** |
+| **Aplicação Online** | [https://pacerecomm.onrender.com](https://pacerecomm.onrender.com) (`web/` — HTML, CSS e JavaScript puro no Render) |
 | **Dataset Oficial** | [Zenodo — DOI: 10.5281/zenodo.23809922](https://doi.org/10.5281/zenodo.23809922) |
 | **Repositório** | [https://github.com/Felipe0132/Mapping-Route-Street-Run](https://github.com/Felipe0132/Mapping-Route-Street-Run) |
 
@@ -194,33 +194,40 @@ Mapping-Route-Street-Run/
 
 ## 🌐 Aplicação Web (Render)
 
-A interface principal do **Recomendador de Pace** é uma aplicação web estática em **JavaScript (Vite)** localizada em [`web/`](web/), com processamento **100% no navegador** (sem Docker e sem envio do GPX para servidor ou API), temas claro e escuro, mapa interativo (Leaflet), gráficos SVG responsivos, topologia em grafo e exportação do pacote `.zip`.
+Acesse a aplicação online em: **[https://pacerecomm.onrender.com](https://pacerecomm.onrender.com)**
+
+A interface principal do **Recomendador de Pace** está em [`web/`](web/) e foi construída como uma página estática em **HTML5, CSS3 e JavaScript puro (ES Modules nativos)**, sem frameworks, sem etapa de build, sem Docker e sem servidor backend — todo o processamento do `.gpx` acontece **100% no navegador**.
+
+### Arquitetura e recursos do front-end
+- **Tecnologias:** HTML5 semântico com acessibilidade (ARIA), CSS3 com variáveis para **temas claro e escuro**, fonte `Inter` com números tabulares, **Leaflet + OpenStreetMap** (via CDN) para o mapa interativo, **SVG inline** para os gráficos e topologia em grafo, e **JSZip** (via CDN) para geração do pacote `.zip`.
+- **Fluxo focado e responsivo:** após calcular o plano, a configuração inicial é recolhida (com atalho **“Quer tentar novamente?”** ao final da página) e detalhes secundários ficam agrupados em blocos recolhíveis **“Mais detalhes”**.
+- **Ajuste de pace em tempo real:** barra direta no resultado para alterar minutos/segundos (`±5 s`, `02:00`–`15:59 min/km`) recalculando os ritmos e tempos instantaneamente.
+- **Tabela adaptativa:** exibição completa de 8 colunas no desktop (`≥ 900 px`) e tabela compacta com apenas **Km** e **Pace sugerido** em telas menores (`< 900 px`), expansível por toque.
+- **Exportação completa (`.zip`):** gera localmente `curva_pace_relevo.png`, `grafo_topologia.png`, `tabela_ritmo_recomendado.csv`, `grafo_gephi.gexf` e `output.dat`.
 
 ### Executar localmente
 
 ```bash
-cd web
-npm install
-npm run dev
+python3 -m http.server 8000 --directory web
 ```
 
-### Testes e build de produção
+Abra `http://localhost:8000`.
+
+### Testar o cálculo
 
 ```bash
-cd web
-npm test
-npm run build
+node --test web/src/core/model.test.js
 ```
 
 ### Deploy no Render (Static Site)
 
-O repositório inclui [`render.yaml`](render.yaml) configurado como **Static Site** no Render (sem Docker):
+O repositório inclui [`render.yaml`](render.yaml) configurado como **Static Site** sem build:
 
-- **Tipo:** `static` (`rootDir: web`)
-- **Build Command:** `npm ci && npm run build`
-- **Publish Directory:** `dist`
+- **Tipo:** `static`
+- **Build Command:** *(vazio)*
+- **Publish Directory:** `web`
 
-Basta conectar o repositório no painel do Render via **New → Blueprint** (ou Static Site com os parâmetros acima).
+Basta conectar o repositório no painel do Render via **New → Blueprint** ou **New → Static Site** com **Publish Directory: `web`**.
 
 ---
 

@@ -1,5 +1,6 @@
-import JSZip from 'jszip';
 import { RELIEF } from '../core/model.js';
+
+const JSZip = window.JSZip;
 import {
   formatDuration,
   formatPace,

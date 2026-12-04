@@ -1,8 +1,8 @@
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import { RELIEF } from '../core/model.js';
 import { formatKmRange, formatMeters, formatSignedPct } from '../core/format.js';
 import { renderReliefBadge, renderReliefSvg } from './relief-icon.js';
+
+const L = window.L;
 
 function reliefLineClass(relief) {
   if (relief === RELIEF.SUBIDA) return 'relief-up';

@@ -216,7 +216,7 @@ export function renderPaceElevationSvg(
         height="${totalH}"
         role="img"
         aria-label="Gráfico de pace em percentual do pace base e perfil de altimetria por quilômetro"
-        style="font-family: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums;"
+        style="font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-variant-numeric: tabular-nums;"
       >
         <defs>
           <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">

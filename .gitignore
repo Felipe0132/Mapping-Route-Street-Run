@@ -6,6 +6,4 @@ cache/
 .env
 .DS_Store
 *.gexf
-web/node_modules/
-web/dist/
 

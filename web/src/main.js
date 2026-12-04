@@ -1,8 +1,3 @@
-import '@fontsource-variable/inter';
-import './styles/tokens.css';
-import './styles/base.css';
-import './styles/components.css';
-
 import { createStore } from './state.js';
 import { mountHeader } from './components/header.js';
 import { mountConfigPanel, runCalculation } from './components/config-panel.js';

@@ -906,6 +906,63 @@
   font-weight: 600;
 }
 
+.live-pace-bar {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+
+.live-pace-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.live-pace-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.live-pace-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.live-pace-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-step-sm {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.pace-display-compact {
+  min-height: 46px;
+  padding: 0.15rem 0.55rem;
+}
+
+.pace-num-compact {
+  font-size: 1.3rem;
+}
+
+.live-pace-error {
+  flex-basis: 100%;
+  margin-top: 0;
+}
+
 .secondary-metrics {
   margin-top: 0.95rem;
   display: grid;

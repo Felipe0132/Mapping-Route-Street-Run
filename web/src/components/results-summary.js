@@ -4,7 +4,8 @@ import {
   formatPace,
   formatSignedPct,
 } from '../core/format.js';
-import { runCalculation } from './config-panel.js';
+import { recalculateLiveForPace, runCalculation } from './config-panel.js';
+import { bindPaceControls } from './pace-input.js';
 import { renderReliefSvg } from './relief-icon.js';
 import { RELIEF } from '../core/model.js';
 
@@ -83,13 +84,54 @@ export function mountResultsSummary(container, store) {
         </div>
 
         <div class="hero-chip-row">
-          <span class="hero-input-pill num">
-            Pace base (entrada): <strong id="recap-pace-base"></strong>
-          </span>
           <span class="hero-input-pill">
             Rota: <strong id="recap-route-name"></strong>
           </span>
         </div>
+      </div>
+
+      <div class="live-pace-bar" role="group" aria-labelledby="live-pace-label">
+        <div class="live-pace-meta">
+          <span id="live-pace-label" class="live-pace-title">Pace base (entrada)</span>
+          <span class="live-pace-hint">Recalcula automaticamente</span>
+        </div>
+        <div class="live-pace-controls">
+          <button
+            type="button"
+            id="live-pace-minus-btn"
+            class="btn-step btn-step-sm num"
+            aria-label="Diminuir 5 segundos no pace base"
+          >−5 s</button>
+          <div class="pace-display-inputs pace-display-compact">
+            <input
+              id="live-pace-min-input"
+              class="pace-num-input pace-num-compact num"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              aria-label="Minutos do pace base"
+              value="05"
+            />
+            <span class="pace-colon" aria-hidden="true">:</span>
+            <input
+              id="live-pace-sec-input"
+              class="pace-num-input pace-num-compact num"
+              type="text"
+              inputmode="numeric"
+              maxlength="2"
+              aria-label="Segundos do pace base"
+              value="30"
+            />
+            <span class="pace-unit">min/km</span>
+          </div>
+          <button
+            type="button"
+            id="live-pace-plus-btn"
+            class="btn-step btn-step-sm num"
+            aria-label="Aumentar 5 segundos no pace base"
+          >+5 s</button>
+        </div>
+        <p id="live-pace-inline-error" class="inline-error live-pace-error" role="alert" hidden></p>
       </div>
 
       <div class="secondary-metrics">
@@ -135,11 +177,21 @@ export function mountResultsSummary(container, store) {
   const statDist = container.querySelector('#stat-dist');
   const statUp = container.querySelector('#stat-up');
   const statDown = container.querySelector('#stat-down');
-  const recapBase = container.querySelector('#recap-pace-base');
   const recapRoute = container.querySelector('#recap-route-name');
   const recapExp = container.querySelector('#recap-explanation');
 
+  bindPaceControls({
+    store,
+    minusBtn: container.querySelector('#live-pace-minus-btn'),
+    plusBtn: container.querySelector('#live-pace-plus-btn'),
+    minInput: container.querySelector('#live-pace-min-input'),
+    secInput: container.querySelector('#live-pace-sec-input'),
+    errorEl: container.querySelector('#live-pace-inline-error'),
+    onCommit: (sec) => recalculateLiveForPace(store, sec),
+  });
+
   let lastAnimatedPlan = null;
+  let lastAnimatedRouteId = null;
   let isFirstDemoRender =
     new URLSearchParams(window.location.search).get('demo') === 'viveza';
   let cancelTimeAnim = null;
@@ -164,7 +216,6 @@ export function mountResultsSummary(container, store) {
 
     const totalTimeStr = formatDuration(plan.totals.timeSec);
     const avgPaceStr = `${formatPace(plan.totals.avgPaceSec)} min/km`;
-    const basePaceStr = `${formatPace(resultConfig.paceBaseSec)} min/km`;
     const totalAdjustStr = formatSignedPct(plan.totals.adjustPct, 1);
 
     routeBadge.textContent = resultConfig.routeLabel;
@@ -172,8 +223,10 @@ export function mountResultsSummary(container, store) {
     heroPaceSr.textContent = avgPaceStr;
 
     if (plan !== lastAnimatedPlan) {
+      const isSameRouteLiveUpdate = lastAnimatedRouteId === resultConfig.routeId;
       lastAnimatedPlan = plan;
-      const skip = isFirstDemoRender;
+      lastAnimatedRouteId = resultConfig.routeId;
+      const skip = isFirstDemoRender || isSameRouteLiveUpdate;
       isFirstDemoRender = false;
       if (cancelTimeAnim) cancelTimeAnim();
       if (cancelPaceAnim) cancelPaceAnim();
@@ -189,7 +242,6 @@ export function mountResultsSummary(container, store) {
     statDist.textContent = formatMeters(plan.totals.dist);
     statUp.textContent = formatMeters(plan.totals.up);
     statDown.textContent = formatMeters(plan.totals.down);
-    recapBase.textContent = basePaceStr;
     recapRoute.textContent = resultConfig.routeLabel;
 
     if (plan.totals.adjustPct > 0.05) {
