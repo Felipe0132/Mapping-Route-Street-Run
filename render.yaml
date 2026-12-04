@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: recomendador-de-pace
+    runtime: static
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
