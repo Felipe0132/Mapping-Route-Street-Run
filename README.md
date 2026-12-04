@@ -4,18 +4,18 @@
 
 **Modelagem de Percursos GPX em Grafos Direcionados Ponderados e Prescrição de Ritmo Baseada no Custo Metabólico de Minetti**
 
-[![Streamlit App](https://img.shields.io/badge/Streamlit_App-Online-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://mapping-route-street-run.streamlit.app/)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
+[![Render Static Site](https://img.shields.io/badge/Render-Static_Site-46E3B7?style=for-the-badge&logo=render&logoColor=black)](#-aplicação-web-render)
+[![JavaScript](https://img.shields.io/badge/JavaScript-Vite-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#-aplicação-web-render)
+[![Python Legado](https://img.shields.io/badge/Python-Legado_(Streamlit)-3776AB?style=for-the-badge&logo=python&logoColor=white)](#-versão-legada-python--streamlit)
 [![NetworkX](https://img.shields.io/badge/NetworkX-Graph_Theory-2b8cbe?style=for-the-badge)](https://networkx.org/)
 [![Zenodo](https://img.shields.io/badge/Dataset_DOI-10.5281%2Fzenodo.23809922-004b87?style=for-the-badge)](https://doi.org/10.5281/zenodo.23809922)
 
 [Sobre o Projeto](#-sobre-o-projeto) •
+[Aplicação Web (Render)](#-aplicação-web-render) •
 [Fluxo Algorítmico](#-arquitetura-e-fluxo-algorítmico) •
 [Modelagem Matemática](#-modelagem-matemática-e-regras-de-prescrição) •
 [Complexidade](#-complexidade-e-escalabilidade) •
 [Resultados](#-resultados-rota-corrida-viveza) •
-[Como Executar](#-como-executar-no-linux-ubuntu-2404) •
 [Referências](#-referências-científicas)
 
 </div>
@@ -30,7 +30,7 @@
 | **Instituição** | Centro Federal de Educação Tecnológica de Minas Gerais (CEFET-MG) — Campus V (Divinópolis) |
 | **Disciplina** | Estruturas em Árvores e Teoria dos Grafos |
 | **Autores** | **Felipe Silva** (`felipe.silva@aluno.cefetmg.br`) & **Prof. Michel Pires da Silva** (`michel@cefetmg.br`) |
-| **Aplicação Online** | [https://mapping-route-street-run.streamlit.app/](https://mapping-route-street-run.streamlit.app/) |
+| **Aplicação Web** | `web/` — Site estático em JavaScript (Vite + Leaflet + JSZip), pronto para deploy no **Render** |
 | **Dataset Oficial** | [Zenodo — DOI: 10.5281/zenodo.23809922](https://doi.org/10.5281/zenodo.23809922) |
 | **Repositório** | [https://github.com/Felipe0132/Mapping-Route-Street-Run](https://github.com/Felipe0132/Mapping-Route-Street-Run) |
 
@@ -180,45 +180,53 @@ Mapping-Route-Street-Run/
 │   ├── services/
 │   │   └── route_services.py              # Orquestração da pipeline, exportação GEXF e pacote output.zip
 │   ├── views/
-│   │   ├── chart_view.py                  # Mapas Folium, gráficos interativos Altair e plots Matplotlib
-│   │   └── download_view.py               # Componente de download único do pacote output.zip
+│   │   └── chart_view.py                  # Mapas Folium, gráficos interativos Altair e plots Matplotlib
 │   ├── Enums/
 │   │   └── enum.py                        # Enumerações de relevo (TipoRelevo) e paleta de cores
 │   └── utils/
 │       └── utils.py                       # Haversine, equação de Minetti e formatação de DataFrames
-├── main.py                                # Aplicação principal em Streamlit
+├── main.py                                # Aplicação legada em Streamlit
 ├── requirements.txt                       # Dependências Python do projeto
 └── README.md                              # Documentação técnica do repositório
 ```
 
 ---
 
-## 🚀 Como Executar no Linux (Ubuntu 24.04)
+## 🌐 Aplicação Web (Render)
 
-### Pré-requisitos
-- **Sistema Operacional:** Linux (compatível com Ubuntu 24.04 LTS)
-- **Python:** `3.10` ou superior (`python3 --version`)
-- **Padrão de Arquivo `.GPX`:** O arquivo deve seguir a estrutura padrão da `in/Corrida_Viveza.gpx`, contendo tags `<trk>`, `<trkseg>` e pontos `<trkpt lat="..." lon="...">` com elevação `<ele>`.
+A interface principal do **Recomendador de Pace** é uma aplicação web estática em **JavaScript (Vite)** localizada em [`web/`](web/), com processamento **100% no navegador** (sem Docker e sem envio do GPX para servidor ou API), temas claro e escuro, mapa interativo (Leaflet), gráficos SVG responsivos, topologia em grafo e exportação do pacote `.zip`.
 
-### Passo a Passo via Terminal
+### Executar localmente
 
 ```bash
-# 1. Clonar o repositório
-git clone https://github.com/Felipe0132/Mapping-Route-Street-Run.git
-cd Mapping-Route-Street-Run
-
-# 2. Criar e ativar o ambiente virtual (venv)
-python3 -m venv venv
-source venv/bin/activate
-
-# 3. Instalar as dependências listadas
-pip install -r requirements.txt
-
-# 4. Iniciar a aplicação via terminal
-streamlit run main.py
+cd web
+npm install
+npm run dev
 ```
 
-Após executar o comando acima, a interface abrirá automaticamente no navegador padrão em `http://localhost:8501` (ou acesse diretamente a versão online em [mapping-route-street-run.streamlit.app](https://mapping-route-street-run.streamlit.app/)).
+### Testes e build de produção
+
+```bash
+cd web
+npm test
+npm run build
+```
+
+### Deploy no Render (Static Site)
+
+O repositório inclui [`render.yaml`](render.yaml) configurado como **Static Site** no Render (sem Docker):
+
+- **Tipo:** `static` (`rootDir: web`)
+- **Build Command:** `npm ci && npm run build`
+- **Publish Directory:** `dist`
+
+Basta conectar o repositório no painel do Render via **New → Blueprint** (ou Static Site com os parâmetros acima).
+
+---
+
+## 🐍 Versão Legada (Python / Streamlit)
+
+> **Nota:** A versão original em Python + Streamlit (`main.py` e `src/`) permanece no repositório apenas como referência legada do algoritmo original.
 
 ---
 

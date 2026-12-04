@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B704F" />
+    <title>Recomendador de Pace</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#config-panel">Ir para a configuração da corrida</a>
+    <div id="app" class="app-shell">
+      <header id="app-header"></header>
+      <main id="app-main">
+        <section id="config-panel" aria-labelledby="config-title"></section>
+        <section id="results-section" aria-labelledby="results-title" hidden>
+          <div id="results-summary"></div>
+          <div id="segments-plan"></div>
+        </section>
+        <section id="explore-section" aria-labelledby="explore-title" hidden></section>
+        <section id="retry-section" aria-labelledby="retry-title" hidden></section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
